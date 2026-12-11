@@ -1,0 +1,395 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[font=normalsize,labelsep=colon,aboveskip=14.2pt]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+
+\onehalfspacing
+
+% ---------------------------------------------------------------
+% Theorem environments (each with its own counter)
+% ---------------------------------------------------------------
+\theoremstyle{plain}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{assumption}{Assumption}
+\newtheorem{example}{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+% Short-run steady state superscript
+\newcommand{\SR}{SR}
+\newcommand{\Lbar}{\bar{L}}
+
+\begin{document}
+
+% ---------------------------------------------------------------
+% Title block
+% ---------------------------------------------------------------
+\begin{center}
+  \vspace*{22pt}
+  {\LARGE Rural farming economies and pleasure: Rise of the Slay Queen\par}
+  \vspace{1.5em}
+  {\large Henry Kankwamba and Mai Dog\textsuperscript{a}\par}
+  \vspace{1em}
+  {\small \textsuperscript{a}Gen Z Analytics -- Make Economics Fun Again\par}
+  \vspace{2.3em}
+  {\small Gen Z Working Paper Series No.~1\par}
+\end{center}
+
+\vspace{0.2em}
+
+\begin{center}
+  {\small\bfseries Abstract}
+\end{center}
+\vspace{-0.45em}
+\begin{list}{}{\leftmargin=0.06\textwidth \rightmargin=\leftmargin
+               \topsep=0pt \partopsep=0pt \parsep=0pt}
+\item\relax
+\small
+Smallholder households in southern Africa farm by hand, and the farm household literature studies how they divide their time between production and consumption. However, the literature is silent on what a day of drudgery does to performance in the bedroom. We build a household model in which men's farm labour drains the energy that home production of pleasure requires, demand for pleasure is inelastic, and a perfectly competitive market for extramarital affairs, supplied by Slay Queens, covers the shortfall. We prove seven propositions. Drudgery lowers the producer price of home pleasure and raises affairs and illegitimate births, and the newborn dependants raise drudgery further. The household keeps a bedroom of its own if and only if the energy cost of farm labour lies below a critical value, which we derive in closed form. However, grown children later supply free family labour, and the number of Slay Queens falls back from its short-run peak. A unitary household also works more as affairs become costlier. Extension services and ministries of agriculture across southern Africa can break the cycle through mechanisation.
+
+\medskip
+\noindent\textit{Keywords:} Labour supply, extra-marital affairs, unitary utility\\
+\textit{JEL codes:} D13, J22, O13, Q12
+\end{list}
+
+\noindent\rule{\textwidth}{0.4pt}
+
+% ---------------------------------------------------------------
+\section{Introduction}
+% ---------------------------------------------------------------
+
+Agricultural economics has studied the farm household for decades. It has studied what the household produces, what it consumes and how it allocates time. It has been remarkably quiet about what happens after the day's work is done. This paper fills that gap.
+
+The household production tradition treats the family as a firm that combines time and goods to produce commodities that enter utility \citep{becker1965}. Agricultural household models add the farm to this picture, so that production and consumption decisions are linked through the household budget \citep{singh1986}. Marriage itself has been analysed as a market in which gains from joint production are shared \citep{becker1973}. In none of these frameworks does the energy expended in the field enter the production function of the commodities consumed at home. We argue that it should.
+
+Our argument has three steps. First, farm labour is physically demanding, so more hours in the field leave less vigour for the evening. Second, the demand for sexual pleasure is inelastic, so a household whose home production falters keeps demanding the good and buys it elsewhere. Third, the elsewhere is a perfectly competitive market for extramarital affairs, supplied by the entrepreneurs we call Slay Queens. The term is colloquial in Malawi and across much of Africa. Here it denotes the marginal supplier in that market.
+
+We use Malawi, a landlocked low-income economy in southeast Africa, as the case in mind, because its smallholders still prepare most of their land with a hand hoe. We ask three questions. We begin by asking whether drudgery raises the demand for affairs, and we expect that it does because demand is inelastic. We then ask when the household loses its bedroom altogether, and we expect a threshold in the energy cost of farm labour. We finally ask how a dearer affairs market changes labour supply, and we expect the household to work more in order to pay.
+
+The contribution is analytical. We derive seven propositions that follow from four assumptions, and the key message is that the energy cost of farm labour governs the whole system. We find three results. First, drudgery raises affairs and illegitimate births, and the newborn dependants raise drudgery in turn. Home production survives this feedback if and only if the energy cost lies below a critical value. Second, the long-run equilibrium differs from the short-run equilibrium, because illegitimate children are first a burden on the household and later a source of free labour. This timing gives the model its cycle. Third, a unitary household facing a dearer Slay Queen works more, which places the farmer on a treadmill.
+
+This paper is a work of satire. The functional forms are chosen for tractability and for amusement. No data were collected, and no household was harmed in the writing of the proofs. The mathematics, however, is correct, and we verified every result numerically.
+
+The rest of the paper is structured as follows. Section~\ref{sec:model} sets out the model and a worked example. Section~\ref{sec:propositions} states and proves the propositions. Section~\ref{sec:discussion} discusses policy. Section~\ref{sec:limitations} lists the limitations. Section~\ref{sec:conclusions} concludes.
+
+% ---------------------------------------------------------------
+\section{Model}\label{sec:model}
+% ---------------------------------------------------------------
+
+Figure~\ref{fig:framework} summarises the model. Farm labour lowers the quality of home pleasure, the shortfall is bought from Slay Queens, and affairs produce children. The children feed back to farm labour twice. In the next season they are dependants and raise drudgery. Once grown they supply free labour and lower drudgery.
+
+\begin{figure}[ht]
+\centering
+\begin{singlespace}
+\begin{tikzpicture}[
+    box/.style={draw, rounded corners=1pt, align=center, font=\small,
+                minimum width=2.8cm, minimum height=0.9cm, inner sep=3pt},
+    arr/.style={-{Stealth[length=2.2mm]}, semithick},
+    lab/.style={font=\footnotesize, inner sep=2pt}
+  ]
+  \node[box] (L) at (0,0)      {Farm labour\\ $L$};
+  \node[box] (q) at (3.885,0)  {Home quality\\ $q(L) = 1-\gamma L$};
+  \node[box] (A) at (7.77,0)   {Affairs\\ $A_f = X - h\,q(L)$};
+  \node[box] (n) at (11.655,0) {Illegitimate\\ children\\ $n = \theta A_f$};
+  \node[box] (N) at (7.77,2.0) {Slay Queens\\ $N = A_f/k$};
+
+  \draw[arr] (L) -- (q);
+  \draw[arr] (q) -- (A);
+  \draw[arr] (A) -- (n);
+  \draw[arr] (A) -- (N);
+
+  % Short-run feedback (solid)
+  \draw[arr] ($(n.south)+(-0.5,0)$) -- ($(n.south |- 0,-1.8)+(-0.5,0)$)
+       -- node[lab, above] {Short run: dependants raise drudgery by $\kappa$ per child}
+       ($(L.south |- 0,-1.8)+(0.6,0)$) -- ($(L.south)+(0.6,0)$);
+
+  % Long-run feedback (dashed)
+  \draw[arr, dashed] ($(n.south)+(0.65,0)$) -- ($(n.south |- 0,-3.05)+(0.65,0)$)
+       -- node[lab, above] {Long run: grown children lower drudgery by $\beta$ per child}
+       ($(L.south |- 0,-3.05)+(-0.6,0)$) -- ($(L.south)+(-0.6,0)$);
+\end{tikzpicture}
+\end{singlespace}
+\caption{Conceptual framework}\label{fig:framework}
+\begin{minipage}{0.92\textwidth}
+\footnotesize\setstretch{1}
+Note: Solid arrows show effects within a season and the short-run feedback. The dashed arrow shows the long-run feedback. $X$ is the quantity of pleasure demanded, $h$ is home capacity, $\gamma$ is the energy cost of farm labour, $\theta$ is children per affair and $k$ is output per Slay Queen.\\
+Source: Authors' model.
+\end{minipage}
+\end{figure}
+
+Time is discrete, $t = 0, 1, 2, \ldots$ Each household has one man who supplies farm labour $L \in [0, 1/\gamma)$ in some normalised unit. Farm labour is the only source of energy expenditure.
+
+\subsection{Bedroom production}
+
+\begin{assumption}[Drudgery]\label{ass:drudgery}
+Home output of pleasure is the product of home capacity $h > 0$ and a quality index
+\begin{equation}\label{eq:quality}
+  q(L) = 1 - \gamma L, \qquad \gamma > 0, \quad L < 1/\gamma,
+\end{equation}
+so that home supply is $H(L) = h\,q(L)$. Quality falls linearly in farm labour and is zero once labour reaches the ceiling $1/\gamma$.
+\end{assumption}
+
+Assumption~\ref{ass:drudgery} states that men's employment on the farm makes them expend more energy there, and the energy is unavailable later. We call $\gamma$ the energy cost of farm labour.
+
+\subsection{Demand and the market for affairs}
+
+\begin{assumption}[Inelastic demand]\label{ass:demand}
+The household demands pleasure according to
+\begin{equation}\label{eq:demand}
+  X(P) = A\,P^{-\varepsilon}, \qquad A > 0, \quad 0 \le \varepsilon < 1,
+\end{equation}
+where $P$ is the price at the margin. Demand is inelastic because $\varepsilon < 1$. Baseline demand exceeds home capacity, so $X > h$ at the market price $c$ defined below.
+\end{assumption}
+
+\begin{assumption}[Competitive market]\label{ass:market}
+Pleasure can be bought in a perfectly competitive market for extramarital affairs. Each supplier (a Slay Queen) delivers $k > 0$ units at constant marginal cost $c > 0$. Free entry drives price to $P = c$.
+\end{assumption}
+
+Because the market price is pinned down by competition, the household's quantity demanded is $X = Ac^{-\varepsilon}$ and is independent of $L$. Whatever home production cannot supply is bought on the market. Affairs demanded are therefore
+\begin{equation}\label{eq:affairs}
+  A_f(L) = X - h\,q(L) = (X - h) + h\gamma L.
+\end{equation}
+Since $X > h$, we have $A_f(L) > X - h > 0$ for all $L > 0$.
+
+\subsection{Children and labour}
+
+\begin{assumption}[Fertility and labour]\label{ass:fertility}
+Each unit of affairs produces $\theta \in (0,1)$ children, so $n(L) = \theta A_f(L)$. A child is a dependant who consumes $\kappa > 0$ units of household labour in the period after birth. A grown child supplies $\lambda > 0$ units of free family labour. Net lifetime labour per child is $\beta = \lambda - \kappa$. Let $\Lbar \in (0, 1/\gamma)$ denote farm labour per man in the absence of any child effect.
+\end{assumption}
+
+Assumption~\ref{ass:fertility} encodes the notion that sex is a method to produce free family labour in the long term. The word long is doing work. A child is first a cost.
+
+\subsection{Household objective}
+
+A unitary household maximises a single utility function of consumption $C$ and farm labour,
+\begin{equation}\label{eq:utility}
+  U = \ln C - \psi L, \qquad \psi > 0,
+\end{equation}
+subject to the budget $C = wL - c\,A_f(L)$, where $w$ is the farm wage rate. The household is unitary in the sense of \citet{samuelson1956}. Spending on affairs is paid from the common budget, and no member bargains over the bill, in contrast to collective models \citep{chiappori1988}.
+
+\subsection{A worked example}
+
+\begin{example}[Two villages]\label{ex:villages}
+Two villages share $h = 1$, $X = 2$, $\theta = 1/2$, $\kappa = 1$, $\lambda = 2$, $k = 1$ and $\Lbar = 1$. They differ in one number. Village~(a) owns ox-ploughs and has $\gamma = 1/4$. Village~(b) farms with the hand hoe and has $\gamma = 2/3$. In the first season the farmer in (a) buys $A_f(\Lbar) = 5/4$ units of affairs and the farmer in (b) buys $5/3$. We return to both villages after the propositions.
+\end{example}
+
+% ---------------------------------------------------------------
+\section{Propositions and proofs}\label{sec:propositions}
+% ---------------------------------------------------------------
+
+\begin{proposition}[Drudgery lowers the producer price of pleasure]\label{prop:price}
+Define the producer price of home pleasure as the quality-adjusted market price, $\pi(L) = c\,q(L)$. Then $\pi'(L) = -c\gamma < 0$, and $\pi(L) \to 0$ as $L \to 1/\gamma$.
+\end{proposition}
+
+\begin{proof}
+A home unit competes with a market unit that sells at $c$. A buyer pays for quality, so a home unit of quality $q(L)$ is worth $c\,q(L)$ by Assumption~\ref{ass:market}. Differentiating \eqref{eq:quality} gives $\pi'(L) = c\,q'(L) = -c\gamma$, which is negative since $c, \gamma > 0$. At $L = 1/\gamma$ we have $q = 0$ and so $\pi = 0$.
+\end{proof}
+
+\begin{lemma}[Inelastic demand and outlay]\label{lem:outlay}
+If $0 \le \varepsilon < 1$, expenditure on pleasure $E(P) = P\,X(P)$ is strictly increasing in the price $P$. If $\varepsilon > 1$ it is strictly decreasing.
+\end{lemma}
+
+\begin{proof}
+From \eqref{eq:demand}, $E(P) = A\,P^{1-\varepsilon}$. Then $E'(P) = (1 - \varepsilon)A\,P^{-\varepsilon}$. This is positive when $\varepsilon < 1$ and negative when $\varepsilon > 1$.
+\end{proof}
+
+Lemma~\ref{lem:outlay} explains why the household keeps buying. When pleasure becomes dearer, the household spends more on pleasure.
+
+\begin{proposition}[Drudgery raises demand for extramarital affairs]\label{prop:affairs}
+Under Assumptions \ref{ass:drudgery}--\ref{ass:market}, $A_f'(L) = h\gamma > 0$. Expenditure on affairs $c\,A_f(L)$ rises at rate $c\,h\gamma$.
+\end{proposition}
+
+\begin{proof}
+Quantity demanded $X = Ac^{-\varepsilon}$ is constant in $L$ because the marginal price equals $c$. Differentiating \eqref{eq:affairs} gives $A_f'(L) = -h\,q'(L) = h\gamma$. Multiplying by $c$ gives the expenditure result.
+\end{proof}
+
+\begin{proposition}[Drudgery raises illegitimate births]\label{prop:births}
+The number of illegitimate children satisfies $n'(L) = \theta h\gamma > 0$.
+\end{proposition}
+
+\begin{proof}
+By Assumption~\ref{ass:fertility}, $n(L) = \theta A_f(L)$. Apply Proposition~\ref{prop:affairs}.
+\end{proof}
+
+\begin{proposition}[Short-run exacerbation]\label{prop:shortrun}
+Suppose children born in period $t$ are dependants in period $t+1$, so that
+\begin{equation}\label{eq:motion}
+  L_{t+1} = \Lbar + \kappa\,n(L_t) = \Lbar + \kappa\theta(X - h) + \kappa\theta h\gamma\,L_t, \qquad L_0 = \Lbar.
+\end{equation}
+Then (i) farm labour and affairs rise period by period for as long as $L_t < 1/\gamma$. (ii) Farm labour converges to a steady state below the ceiling,
+\begin{equation}\label{eq:LSR}
+  L^{\SR} = \frac{\Lbar + \kappa\theta(X - h)}{1 - \kappa\theta h\gamma} \in (\Lbar, 1/\gamma),
+\end{equation}
+if and only if
+\begin{equation}\label{eq:condition}
+  \gamma\,(\Lbar + \kappa\theta X) < 1.
+\end{equation}
+(iii) If $\gamma(\Lbar + \kappa\theta X) > 1$, farm labour reaches the ceiling $1/\gamma$ in finite time.
+\end{proposition}
+
+\begin{proof}
+Write $\rho = \kappa\theta h\gamma$ for the slope of the linear difference equation \eqref{eq:motion}.
+
+(i) Since $n(\Lbar) > 0$ and $\kappa > 0$, $L_1 - L_0 = \kappa\,n(\Lbar) > 0$. From \eqref{eq:motion}, $L_{t+1} - L_t = \rho\,(L_t - L_{t-1})$, so $L_{t+1} > L_t$ by induction, and $A_f$ rises by Proposition~\ref{prop:affairs}.
+
+(ii) Suppose \eqref{eq:condition} holds. Because $h < X$ and $\Lbar > 0$, $\rho < \gamma\kappa\theta X < 1$. The map is then a contraction, and the increasing sequence $L_t$ converges to the unique fixed point, which solves $L = \Lbar + \kappa\theta(X - h) + \rho L$ and gives \eqref{eq:LSR}. The numerator exceeds $\Lbar$ and the denominator lies in $(0,1)$, so $L^{\SR} > \Lbar$. Moreover, $L^{\SR} < 1/\gamma$ is equivalent to $\gamma\Lbar + \gamma\kappa\theta(X - h) < 1 - \kappa\theta h\gamma$, which is \eqref{eq:condition}. Conversely, suppose \eqref{eq:condition} fails. If $\rho \ge 1$, the increments satisfy $L_{t+1} - L_t \ge \kappa\,n(\Lbar) > 0$ and $L_t$ is unbounded. If $\rho < 1$, the limit is $L^{\SR} \ge 1/\gamma$ by the same equivalence. In both cases no steady state lies below the ceiling.
+
+(iii) If the inequality in \eqref{eq:condition} is reversed, $L_t$ either grows without bound or converges to $L^{\SR} > 1/\gamma$. Either way $L_t$ crosses $1/\gamma$ in finite time. In the knife-edge case of equality, $L_t$ approaches $1/\gamma$ only in the limit.
+\end{proof}
+
+\begin{corollary}[Slay Queen takeover]\label{cor:takeover}
+Define the critical energy cost
+\begin{equation}\label{eq:gammastar}
+  \gamma^{*} = \frac{1}{\Lbar + \kappa\theta X}.
+\end{equation}
+The household keeps positive home production in every period if and only if $\gamma \le \gamma^{*}$. If $\gamma > \gamma^{*}$, home quality reaches zero in finite time and the market for affairs supplies the whole of the pleasure consumed by the household. The critical value falls with baseline labour $\Lbar$, with the cost of a dependant $\kappa$, with fertility $\theta$ and with demand $X$.
+\end{corollary}
+
+\begin{proof}
+Condition \eqref{eq:condition} is $\gamma < \gamma^{*}$. By Proposition~\ref{prop:shortrun}, $L_t < 1/\gamma$ for every $t$ when $\gamma \le \gamma^{*}$, so $q(L_t) > 0$. When $\gamma > \gamma^{*}$, $L_t$ reaches $1/\gamma$ in finite time, so $q = 0$ and $H = 0$. Then $A_f = X$ by \eqref{eq:affairs}. The comparative statics follow by inspection of \eqref{eq:gammastar}.
+\end{proof}
+
+\begin{proposition}[Long-run free labour]\label{prop:longrun}
+Suppose that in the long run grown children have arrived, so that drudgery solves $L = \Lbar - \beta\,n(L)$ with $\beta = \lambda - \kappa > 0$. Suppose also that $\gamma < \gamma^{*}$. If $\Lbar > \beta\theta(X - h)$, there is a unique steady state
+\begin{equation}\label{eq:Lstar}
+  L^{*} = \frac{\Lbar - \beta\theta(X - h)}{1 + \beta\theta h\gamma},
+\end{equation}
+and it satisfies $0 < L^{*} < \Lbar < L^{\SR}$. Affairs and illegitimate births in the steady state are lower than in the short-run steady state.
+\end{proposition}
+
+\begin{proof}
+Substituting $n(L) = \theta[(X - h) + h\gamma L]$ gives $L = \Lbar - \beta\theta(X - h) - \beta\theta h\gamma L$. Collecting terms in $L$ gives \eqref{eq:Lstar}. The denominator exceeds one and the numerator is positive by the stated condition, so the solution is unique and positive. Since $\beta\theta(X - h) > 0$ and the denominator exceeds one, $L^{*} < \Lbar$. The inequality $\Lbar < L^{\SR}$ is Proposition~\ref{prop:shortrun}(ii), which applies because $\gamma < \gamma^{*}$. Because $A_f$ and $n$ are increasing in $L$ by Propositions \ref{prop:affairs} and \ref{prop:births}, a lower $L^{*}$ implies lower affairs and births than at $L^{\SR}$.
+\end{proof}
+
+\begin{proposition}[Rise of the Slay Queen]\label{prop:rise}
+Under free entry the number of Slay Queens serving a household is $N(L) = A_f(L)/k$. Then $N'(L) = h\gamma/k > 0$, and the market share of affairs in the household's pleasure, $s(L) = A_f(L)/X = 1 - h\,q(L)/X$, is increasing in $L$. Along the short-run path of Proposition~\ref{prop:shortrun} the number of Slay Queens rises. Under the conditions of Proposition~\ref{prop:longrun}, the number falls back in the long run to $N^{*} = A_f(L^{*})/k < N(L^{\SR})$.
+\end{proposition}
+
+\begin{proof}
+Free entry with constant marginal cost implies zero profit and market clearing, so supply equals $A_f(L)$ and the number of suppliers is $A_f(L)/k$. Differentiating gives $N'(L) = h\gamma/k$. Next, $s'(L) = h\gamma/X > 0$. The short-run path has $L_t$ increasing by Proposition~\ref{prop:shortrun}, so $N(L_t)$ rises. In the long run $L^{*} < L^{\SR}$ by Proposition~\ref{prop:longrun}, so $N(L^{*}) < N(L^{\SR})$.
+\end{proof}
+
+\begin{example}[Example~\ref{ex:villages} revisited]\label{ex:revisited}
+The critical energy cost is $\gamma^{*} = 1/(1 + 1) = 1/2$. Village~(a) has $\gamma = 1/4 < \gamma^{*}$. Farm labour rises from $1$ to $13/8$ and then $109/64$, and it settles at $L^{\SR} = 12/7$, well below the ceiling of $4$. Affairs rise from $5/4$ to $10/7$, and the Slay Queens' market share settles at $5/7$. When the children are grown, labour falls to $L^{*} = 4/9$, affairs fall to $10/9$ and the market share falls to $5/9$. Village~(b) has $\gamma = 2/3 > \gamma^{*}$ and a ceiling of $3/2$. Farm labour jumps to $L_1 = 11/6$ after one season. Home quality is then zero and the Slay Queens supply all $X = 2$ units. The feedback slope in village~(b) is only $\rho = 1/3$, so a slope below one is insufficient to save the bedroom.
+\end{example}
+
+\begin{proposition}[Treadmill under unitary utility]\label{prop:treadmill}
+Suppose $w > c\,h\gamma$ and $(1 - \varepsilon)X \ge h$. The unitary household's optimal farm labour is
+\begin{equation}\label{eq:Ldagger}
+  L^{\dagger} = \frac{1}{\psi} + \frac{c\,(X - h)}{w - c\,h\gamma},
+\end{equation}
+provided $L^{\dagger} < 1/\gamma$. Optimal labour exceeds the labour $1/\psi$ chosen by a household with no affairs. Moreover,
+\begin{equation}\label{eq:dLdc}
+  \frac{\partial L^{\dagger}}{\partial c} = \frac{w\,[(1 - \varepsilon)X - h] + \varepsilon X\,c\,h\gamma}{(w - c\,h\gamma)^{2}} > 0.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Substituting \eqref{eq:affairs} into the budget gives $C = (w - c\,h\gamma)L - c\,(X - h)$. The household maximises $\ln C - \psi L$. The first-order condition is $(w - c\,h\gamma)/C = \psi$, which gives $C^{\dagger} = (w - c\,h\gamma)/\psi$. Solving the budget for $L$ gives $L^{\dagger} = [C^{\dagger} + c(X - h)]/(w - c\,h\gamma)$, which is \eqref{eq:Ldagger}. The second-order condition holds because $\ln C$ is concave in $L$ when the budget is linear in $L$ and $\psi L$ is linear. A household with $X = h$ chooses $1/\psi$, and the second term in \eqref{eq:Ldagger} is positive, so $L^{\dagger} > 1/\psi$. The quantity demanded depends on the price, because $X = Ac^{-\varepsilon}$ by Assumption~\ref{ass:demand}, so that $\partial X/\partial c = -\varepsilon X/c$ and $\partial[c(X - h)]/\partial c = (1 - \varepsilon)X - h$. Differentiating the second term of \eqref{eq:Ldagger} with respect to $c$,
+\begin{equation}\label{eq:derivation}
+  \frac{\partial}{\partial c}\,\frac{c(X - h)}{w - c\,h\gamma}
+  = \frac{[(1 - \varepsilon)X - h](w - c\,h\gamma) + c\,(X - h)\,h\gamma}{(w - c\,h\gamma)^{2}}
+  = \frac{w\,[(1 - \varepsilon)X - h] + \varepsilon X\,c\,h\gamma}{(w - c\,h\gamma)^{2}}.
+\end{equation}
+The first term of the numerator is non-negative because $(1 - \varepsilon)X \ge h$. The second term is positive when $\varepsilon > 0$, and when $\varepsilon = 0$ the first term equals $w(X - h) > 0$. The derivative is therefore positive.
+\end{proof}
+
+\begin{remark}\label{rem:unitary}
+Proposition~\ref{prop:treadmill} is the unitary utility proposition. A dearer Slay Queen sends the farmer back to the field to pay for her. The extra labour lowers quality further by Assumption~\ref{ass:drudgery}, which raises affairs by Proposition~\ref{prop:affairs}. The household is on a treadmill, and a rational one.
+\end{remark}
+
+\begin{remark}\label{rem:standard}
+Setting $\gamma = 0$ recovers the standard farm household. Quality is $q = 1$ at every level of labour, affairs are constant at $X - h$, the law of motion \eqref{eq:motion} has slope zero, and $\gamma^{*}$ is never reached. Optimal labour becomes $1/\psi + c(X - h)/w$, which is the labour of a household that buys a fixed basket. Every result that is new in this paper therefore runs through $\gamma$.
+\end{remark}
+
+\begin{example}[The treadmill in village (a)]\label{ex:treadmill}
+Add $w = 2$, $c = 1$, $\psi = 1$ and $\varepsilon = 1/4$ to village~(a). A household with no affairs works $1/\psi = 1$. The farmer in village~(a) works $L^{\dagger} = 1 + 1/(2 - 1/4) = 11/7$, which lies below the ceiling of $4$. Condition $(1 - \varepsilon)X \ge h$ holds because $3/2 \ge 1$, and \eqref{eq:dLdc} gives $\partial L^{\dagger}/\partial c = 18/49$. A small rise in the Slay Queen's price therefore adds about $0.37$ units of farm labour per unit of price.
+\end{example}
+
+% ---------------------------------------------------------------
+\section{Discussion}\label{sec:discussion}
+% ---------------------------------------------------------------
+
+The propositions point to one lever. Every result above runs through $\gamma$, the energy cost of farm labour. A technology that lowers $\gamma$ lowers $h\gamma$, which flattens $A_f$ in Proposition~\ref{prop:affairs}, weakens the feedback in \eqref{eq:motion}, and slows the treadmill in \eqref{eq:dLdc}. Corollary~\ref{cor:takeover} turns this lever into a target. A technology protects the household's bedroom when it brings $\gamma$ below $\gamma^{*}$, as the ox-plough does in village~(a) of Example~\ref{ex:revisited}. Mechanised tillage and ridging, animal traction and irrigation pumps are candidate instruments. On this view, a pump is a marital policy. Extension services across southern Africa may wish to add the bedroom to the list of outcomes they track.
+
+The target is harder to hit where households are large. The critical value $\gamma^{*}$ falls with fertility $\theta$ and with the cost of a dependant $\kappa$, so the same plough saves fewer bedrooms where children are many and costly. Ministries of agriculture and of health therefore share an interest in the result.
+
+The model also shows why free family labour is a poor substitute for mechanisation. \citet{becker1965} and \citet{singh1986} treat family labour as a resource of the household, and Proposition~\ref{prop:longrun} agrees for the long run. The gain arrives only after children mature, and the short-run cost in Proposition~\ref{prop:shortrun} arrives first. A household with a short horizon never reaches the steady state, and a household above $\gamma^{*}$ loses its bedroom before the first child is grown.
+
+% ---------------------------------------------------------------
+\section{Limitations}\label{sec:limitations}
+% ---------------------------------------------------------------
+
+Four limitations deserve mention. First, wives also farm, so a symmetric model would feature female drudgery and a market served by Slay Kings. The model therefore understates the size of the market. Second, quality is linear in labour. If fatigue accelerates with hours, quality reaches zero sooner and our $\gamma^{*}$ is too generous. Third, fertility is exogenous and the market is perfectly competitive. A household that controls fertility has a lower $\theta$, and a Slay Queen with market power charges more than $c$, so on both counts the model overstates births. Fourth, baseline labour $\Lbar$ is fixed in the dynamics, whereas Proposition~\ref{prop:treadmill} lets the household choose labour. Joining the two would add the treadmill to the feedback, so the dynamics understate drudgery. Empirical identification would be difficult. Seasonal peaks in labour demand offer variation in $L$ that is plausibly exogenous to household preferences, but measuring $q$ is another matter, and we leave the survey design to braver colleagues.
+
+% ---------------------------------------------------------------
+\section{Conclusions}\label{sec:conclusions}
+% ---------------------------------------------------------------
+
+We set out to ask what the farm household does after the day's work is done. The household production and agricultural household traditions link production and consumption through time and the budget. We added a third link, the energy that farm labour takes away from the bedroom, and a competitive market that sells what the tired household can no longer produce. The model needs four assumptions and one new parameter, the energy cost of farm labour. With that parameter set to zero the model returns to the standard farm household, so the advance lies entirely in taking fatigue seriously.
+
+The answer to our first question is yes. Drudgery lowers the producer price of home pleasure, and because demand is inelastic the household buys the shortfall from Slay Queens. Affairs produce children, the children are dependants first, and their upkeep sends the farmer back to the field. The answer to our second question is a threshold. The household keeps a bedroom of its own if and only if the energy cost of farm labour stays at or below $1/(\Lbar + \kappa\theta X)$. Above that value the Slay Queens take over the whole market in finite time, even when the feedback from children to labour is weak. The answer to our third question is the treadmill. A unitary household that faces a dearer Slay Queen works more to pay her, which lowers home quality again.
+
+These results change how three familiar ideas read. \citet{becker1973} describes marriage as a gain from joint production, and our model shows that the gain erodes with every hour of hoeing. \citet{singh1986} show that farm and home decisions cannot be separated, and we find one more channel of inseparability. \citet{chiappori1988} lets household members bargain, and a collective version of our model would let the spouse contest the affairs budget, which the unitary household of \citet{samuelson1956} pays without discussion. For policy, the threshold gives extension services, ministries of agriculture and donors across southern Africa a new criterion for mechanisation. A plough or a pump is worth its ordinary return plus the bedroom it saves, and the saving is largest where families are large.
+
+The broader lesson is that the long run arrives late. Grown children do restore a steady state with less drudgery and fewer Slay Queens, yet a household must survive the short run to see that outcome. Future work may test the threshold with seasonal labour data, extend the model to Slay Kings, and ask the farmer's spouse for her view.
+
+\section*{Funding}
+
+This research did not receive any specific grant from funding agencies in the public, commercial or not-for-profit sectors.
+
+\section*{Declaration of competing interest}
+
+The authors declare no competing interests.
+
+\section*{Data and code availability}
+
+No data were used. The code that verifies the propositions numerically is available from the corresponding author upon request.
+
+% ---------------------------------------------------------------
+% References (APA style, set by hand so the file is self-contained)
+% ---------------------------------------------------------------
+\begingroup
+\raggedright
+\setlength{\bibsep}{0.6em}
+\setlength{\bibhang}{2.5em}
+\begin{thebibliography}{5}
+
+\bibitem[Becker(1965)]{becker1965}
+Becker, G.~S. (1965). A theory of the allocation of time. \textit{The Economic Journal}, 75(299), 493--517.\\
+\url{https://doi.org/10.2307/2228949}
+
+\bibitem[Becker(1973)]{becker1973}
+Becker, G.~S. (1973). A theory of marriage: Part~I. \textit{Journal of Political Economy}, 81(4), 813--846.\\
+\url{https://doi.org/10.1086/260084}
+
+\bibitem[Chiappori(1988)]{chiappori1988}
+Chiappori, P.-A. (1988). Rational household labor supply. \textit{Econometrica}, 56(1), 63--90.\\
+\url{https://doi.org/10.2307/1911842}
+
+\bibitem[Samuelson(1956)]{samuelson1956}
+Samuelson, P.~A. (1956). Social indifference curves. \textit{The Quarterly Journal of Economics}, 70(1), 1--22.\\
+\url{https://doi.org/10.2307/1884510}
+
+\bibitem[Singh et~al.(1986)Singh, Squire, and Strauss]{singh1986}
+Singh, I., Squire, L., \& Strauss, J. (Eds.). (1986). \textit{Agricultural household models: Extensions, applications, and policy}. Johns Hopkins University Press.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
